@@ -1,0 +1,47 @@
+<div class="card">
+  <div class="card-header">File Upload</div>
+
+  <div class="card-body">
+    <div class="row">
+
+      <div class="col-3">
+        <label class="form-label">File</label>
+        <input type="file" class="form-control" (change)="onFileChange($event)" />
+      </div>
+
+      <div class="col-3 d-flex align-items-end">
+        <button class="btn btn-primary me-2" (click)="uploadFile()">Upload</button>
+
+        <button class="btn btn-secondary" (click)="ViewTable()">View</button>
+      </div>
+
+    </div>
+
+    <div class="row mt-4">
+      <div class="table-container">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th class="bg-color">Slno</th>
+              <th class="bg-color">File</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(item of listFiles;track $index){
+            <tr>
+              <td>{{$index+1}}</td>
+              <td>
+                <button class="btn btn-primary" (click)="ViewFile(item.FileName)" >{{item.FileName}}</button>
+              </td>
+
+
+            </tr>
+            }
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

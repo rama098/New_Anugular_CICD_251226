@@ -1,0 +1,130 @@
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <h6 class="card-title">Add Menu Details</h6>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="menuForm">
+
+                <div class="row">
+                    <div class="col-3">
+                        <label>Menu Name</label>
+                        <input class="form-control" formControlName="MenuName" placeholder="Enter Menu Name" />
+                        @if(menuForm.controls['MenuName'].touched && menuForm.controls['MenuName'].errors?.['required'])
+                        {
+                        <div class="text-danger">
+                            <span>This Filed is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+                    <div class="col-3">
+                        <label>Component Name</label>
+                        <input class="form-control" formControlName="URL" placeholder="Enter Component Name" />
+
+                        @if(menuForm.controls['URL'].touched && menuForm.controls['URL'].errors?.['required']){
+                        <div class="text-danger">
+                            <span>This field is Required..!!</span>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-3">
+                        <label>Status</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" [value]="true" formControlName="Status">
+                                <label class="form-check-label">True</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" [value]="false" formControlName="Status">
+                                <label class="form-check-label">False</label>
+                            </div>
+                        </div>
+                        @if (menuForm.get('Status')?.touched && menuForm.get('Status')?.hasError('required')) {
+                        <div class="text-danger">
+                            <span>This Filed is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-3">
+                        <label>Menu Order</label>
+                        <select class="form-select" formControlName="MenuOrder">
+                            <option [selected]="true">--select Order --</option>
+                            @for(item of menuList;track $index){
+                            <option [value]="">{{$index+1}}</option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="col-3">
+                        <label>Icon Class</label>
+                        <input class="form-control" formControlName="IconClass" />
+                        @if(menuForm.controls['IconClass'].touched &&
+                        menuForm.controls['IconClass'].errors?.['required']){
+                        <div class="text-danger">
+                            <span>This Field is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <button *ngIf="!isedit" [disabled]="menuForm.invalid" class="btn btn-primary"
+                        (click)="saveMenuDetails()">Save</button>
+
+                    <button *ngIf="isedit" class="btn btn-primary" [disabled]="menuForm.invalid"
+                        (click)="saveMenuDetails()">Update</button>
+
+                    <button *ngIf="isedit" class="btn btn-danger" (click)="clearFun()">Clear</button>
+                </div>
+            </form>
+
+            <div class="row mt-4">
+                <div class="table-container">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="bg-color">Slno</th>
+                                <th class="bg-color">Actions</th>
+                                <th class="bg-color">Menu Name</th>
+                                <th class="bg-color">Menu Component</th>
+                                <th class="bg-color">Status</th>
+                                <th class="bg-color">Menu Order</th>
+                                <th class="bg-color">Icon Class</th>
+                                <th class="bg-color">Added By</th>
+                                <th class="bg-color">Added On</th>
+                                <th class="bg-color">Update By</th>
+                                <th class="bg-color">Update On</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(item of menuList;track $index){
+                            <tr>
+                                <td>{{$index+1}}</td>
+                                <td>
+                                    <button class="btn btn-primary" (click)="editMenu(item)">Edit</button>
+                                    <button class="btn btn-danger" (click)="deleteFun(item.MenuId)">Delete</button>
+                                </td>
+                                <td>{{item.MenuName}}</td>
+                                <td>{{item.URL}}</td>
+                                <td>{{item.Status}}</td>
+                                <td>{{item.MenuOrder}}</td>
+                                <td>{{item.IconClass}}</td>
+                                <td>{{item.AddedBy}}</td>
+                                <td>{{item.AddedOn}}</td>
+                                <td>{{item.UpdateBy}}</td>
+                                <td>{{item.UpdatedOn}}</td>
+
+                            </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

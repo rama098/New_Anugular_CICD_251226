@@ -1,0 +1,70 @@
+.sidebar {
+  width: 260px;
+  height: calc(100vh - 60px);
+  background: #f5f6f7;
+  border-right: 1px solid #ddd;
+  padding: 10px;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 35px 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.search-box i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  margin-bottom: 4px;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+  border-radius: 4px;
+}
+
+.menu li a:hover {
+  background: #e3e7ec;
+}
+
+.menu li.active a {
+  background: #1976d2;
+  color: #fff;
+}
+
+.menu li i {
+  width: 20px;
+  text-align: center;
+}
+
+.logout {
+  margin-top: auto;
+  padding: 10px;
+  cursor: pointer;
+  color: #c0392b;
+  font-weight: 600;
+}
+
