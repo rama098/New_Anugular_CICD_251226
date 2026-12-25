@@ -20,13 +20,9 @@
     "@angular/platform-server": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@angular/ssr": "^19.2.27",
-<<<<<<< HEAD
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@tailwindcss/postcss": "^4.3.5",
     "bootstrap": "^5.3.9",
-=======
-    "@tailwindcss/postcss": "^4.3.5",
->>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
     "express": "^4.18.2",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.3.5",
