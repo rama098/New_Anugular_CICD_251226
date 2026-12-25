@@ -79,7 +79,11 @@ export class SubMenuComponent implements OnInit {
   editSubMenu(item: any) {
     alert(item);
 
+<<<<<<< HEAD
     this.subMenuForm.patchValue({
+=======
+    this.subMenuForm.setValue({
+>>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
       SubMenuId: item.SubMenuId
     })
   }

@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+<<<<<<< HEAD
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+=======
+>>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
 
 import { ROleComponent } from './role.component';
 
@@ -10,8 +13,12 @@ describe('ROleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+<<<<<<< HEAD
       imports: [ROleComponent],
       providers: [provideHttpClient(), provideHttpClientTesting()]
+=======
+      imports: [ROleComponent]
+>>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
     })
     .compileComponents();
 

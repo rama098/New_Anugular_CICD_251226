@@ -20,10 +20,18 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('schedulingTemp');
   });
 
+<<<<<<< HEAD
   it('should render the router outlet', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
+=======
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, schedulingTemp');
+>>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
   });
 });

@@ -64,7 +64,11 @@ export class ROleComponent implements OnInit {
 
   editFun(item: any) {
     alert(item);
+<<<<<<< HEAD
     this.roleForm.patchValue({
+=======
+    this.roleForm.setValue({
+>>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
       RID: item.RID,
       RName: item.RName,
     });

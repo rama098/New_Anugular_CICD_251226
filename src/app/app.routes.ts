@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 import { LognPageComponent } from '../components/logn-page/logn-page.component';
 
 import { MainLayoutComponent } from '../components/layout/main-layout/main-layout.component';
+<<<<<<< HEAD
+=======
+import { fileURLToPath } from 'url';
+>>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
 
 export const routes: Routes = [
 
