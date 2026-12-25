@@ -16,9 +16,7 @@
             "outputPath": "dist/test-cicd",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -27,11 +25,8 @@
               }
             ],
             "styles": [
-<<<<<<< HEAD
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
-=======
->>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
               "src/styles.css"
             ],
             "scripts": [],
@@ -49,11 +44,7 @@
               "budgets": [
                 {
                   "type": "initial",
-<<<<<<< HEAD
                   "maximumWarning": "800kB",
-=======
-                  "maximumWarning": "500kB",
->>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
                   "maximumError": "1MB"
                 },
                 {
@@ -90,10 +81,7 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
+            "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
               {
@@ -101,9 +89,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ],
+            "styles": ["src/styles.css"],
             "scripts": []
           }
         }

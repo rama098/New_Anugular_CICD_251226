@@ -1,6 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MenuService } from '../../services/menu.service';
 import { SiderMenuService } from '../../services/sider-menu.service';
 import { IMenuDrop } from '../../classes/menuDropDwon';
@@ -11,10 +17,9 @@ import { ISubmenu } from '../../classes/submenu';
   standalone: true,
   imports: [FormsModule, CommonModule, ReactiveFormsModule],
   templateUrl: './sub-menu.component.html',
-  styleUrl: './sub-menu.component.css'
+  styleUrl: './sub-menu.component.css',
 })
 export class SubMenuComponent implements OnInit {
-
   menuList: IMenuDrop[] = [];
 
   submenuList: ISubmenu[] = [];
@@ -30,7 +35,7 @@ export class SubMenuComponent implements OnInit {
     UpdateBy: new FormControl(''),
     UpdatedOn: new FormControl(new Date()),
     MenuId: new FormControl(0, [Validators.required]),
-    IconClass: new FormControl('', [Validators.required])
+    IconClass: new FormControl('', [Validators.required]),
   });
 
   SideMenuServ = inject(SiderMenuService);
@@ -42,22 +47,21 @@ export class SubMenuComponent implements OnInit {
   }
 
   saveSubMenu() {
-    debugger
+    debugger;
     var formsub = this.subMenuForm.value;
 
     this.subMenuSer.saveSubmenus(formsub).subscribe((res: any) => {
-      if (res.msg == "saved") {
-        alert("Data Saved Successfully...!");
+      if (res.msg == 'saved') {
+        alert('Data Saved Successfully...!');
         this.getSubmenus();
         this.getSubmenus();
         this.clearFun();
       }
     });
-
   }
 
   getSubmenus() {
-    debugger
+    debugger;
     this.subMenuSer.getAllSubmenus().subscribe((res: any) => {
       this.submenuList = res;
     });
@@ -78,14 +82,8 @@ export class SubMenuComponent implements OnInit {
 
   editSubMenu(item: any) {
     alert(item);
-
-<<<<<<< HEAD
     this.subMenuForm.patchValue({
-=======
-    this.subMenuForm.setValue({
->>>>>>> a8b8030b8875ac72b7def8dca342e855e932c276
-      SubMenuId: item.SubMenuId
-    })
+      SubMenuId: item.SubMenuId,
+    });
   }
-
 }
