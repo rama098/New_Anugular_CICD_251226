@@ -1,0 +1,50 @@
+.top-header {
+  height: 60px;
+  background: #2e7ecb;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  height: 35px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.menu-toggle {
+  cursor: pointer;
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user {
+  cursor: pointer;
+  font-weight: 600;
+}

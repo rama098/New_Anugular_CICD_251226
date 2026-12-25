@@ -1,0 +1,160 @@
+<div class="container-fluid">
+    <div class="card">
+
+        <div class="card-header">
+            <h6 class="card-title">Add SubMenu Details</h6>
+        </div>
+
+        <div class="card-body">
+
+            <form [formGroup]="subMenuForm">
+                <div class="row">
+
+                    <div class="col-3">
+                        <label>Menu</label>
+                        <select class="form-select" formControlName="MenuId">
+                            <option value="0">-- Select Menu --</option>
+
+                            @for(item of menuList; track $index) {
+                            <option [value]="item.MenuId">
+                                {{ item.MenuName }}
+                            </option>
+                            }
+
+                        </select>
+                        @if(subMenuForm.controls['MenuId'].touched &&
+                        subMenuForm.controls['MenuId'].errors?.['required'])
+                        {
+                        <div class="text-danger">
+                            <span>This Filed is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-3">
+                        <label>SubMenu Name</label>
+                        <input class="form-control" formControlName="SubMenuName" />
+
+                        @if(subMenuForm.controls['SubMenuName'].touched &&
+                        subMenuForm.controls['SubMenuName'].errors?.['required'])
+                        {
+                        <div class="text-danger">
+                            <span>This Filed is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-3">
+                        <label>Component Name</label>
+                        <input class="form-control" formControlName="URL" />
+
+                        @if(subMenuForm.controls['URL'].touched && subMenuForm.controls['URL'].errors?.['required'])
+                        {
+                        <div class="text-danger">
+                            <span>This Filed is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-3">
+                        <label>Status</label>
+
+                        <div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" [value]="true" formControlName="Status">
+                                <label class="form-check-label">True</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" [value]="false" formControlName="Status">
+                                <label class="form-check-label">False</label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-3">
+                        <label>SubMenu Order</label>
+
+                        <select class="form-select" formControlName="SubMenuOrder">
+                            <option value="0">-- Select SubMenu Order --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-3">
+                        <label>Icon Class</label>
+                        <input class="form-control" formControlName="IconClass" />
+
+                        @if(subMenuForm.controls['IconClass'].touched &&
+                        subMenuForm.controls['IconClass'].errors?.['required'])
+                        {
+                        <div class="text-danger">
+                            <span>This Filed is Required...!!</span>
+                        </div>
+                        }
+                    </div>
+
+                </div>
+            </form>
+
+            <div class="text-end mt-3">
+                <button class="btn btn-primary" [disabled]="subMenuForm.invalid" (click)="saveSubMenu()">
+                    Save
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Slno</th>
+                            <th>actions</th>
+                            <th>Menu</th>
+                            <th>SubMenu Name</th>
+                            <th>Component</th>
+                            <th>Status</th>
+                            <th>SubMenu Order</th>
+                            <th>AddedBy</th>
+                            <th>AddedOn</th>
+                            <th>UpdatedBy</th>
+                            <th>UpdatedOn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(item of submenuList; track $index) {
+
+                        <tr>
+
+                            <td>{{$index + 1}}</td>
+
+                            <td>
+                                <button class="btn btn-primary" (click)="editSubMenu(item);">Edit</button>
+                                <button class="btn btn-danger" (click)="deleteSubFun(item.MenuId);">Delete</button>
+                            </td>
+
+                            <td>{{item.MenuId}}</td>
+                            <td>{{item.SubMenuName}}</td>
+                            <td>{{item.URL}}</td>
+                            <td>{{item.Status}}</td>
+                            <td>{{item.SubMenuOrder}}</td>
+                            <td>{{item.AddedBy}}</td>
+                            <td>{{item.AddedOn}}</td>
+                            <td>{{item.UpdateBy}}</td>
+                            <td>{{item.UpdatedOn}}</td>
+
+                        </tr>
+
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

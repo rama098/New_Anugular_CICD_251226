@@ -1,0 +1,50 @@
+<div class="login-box">
+    <div class="card">
+        <div class="card-header">Login-Page</div>
+        <div class="card-body">
+            <form [formGroup]="loginForm">
+                <div class="row">
+                    <div class="input-group mb-3">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-user"></span>
+                            </div>
+                        </div>
+                        <input name="txtUserName" type="text" id="txtUserName" class="form-control" autocomplete="off"
+                            placeholder="User Name" formControlName="userName">
+
+                    </div>
+                    @if(loginForm.controls['userName'].touched&&loginForm.controls['userName'].errors?.['required']){
+
+                    <div class="text-danger">
+                        <span>This Field is Required..!!</span>
+                    </div>
+
+
+                    }
+                </div>
+                <div class="row">
+                    <div class="input-group mb-3">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                        <input name="txtPassword" type="password" id="txtPassword" autocomplete="off"
+                            class="form-control" placeholder="Password" formControlName="password">
+                    </div>
+                    @if(loginForm.controls['password'].touched && loginForm.controls['password'].errors?.['required']){
+                    <div class="text-danger">
+                        <span>Password is Required..!!</span>
+                    </div>
+                    }
+                </div>
+            </form>
+
+
+            <div class="text-center">
+                <button class="btn btn-primary" [disabled]="loginForm.invalid" (click)="LoginFun()">Login In</button>
+            </div>
+        </div>
+    </div>
+</div>

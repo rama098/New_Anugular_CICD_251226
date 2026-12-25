@@ -1,0 +1,38 @@
+.bg-color {
+    background-color: #2e7ecb;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed; /* makes columns flexible */
+}
+
+.table th,
+.table td {
+  word-wrap: break-word;
+  white-space: normal;
+}
+th, td {
+  padding: 8px;
+  vertical-align: middle;
+}
+
+
+.card-header {
+  background: #2e7ecb;
+  color: #fff;
+}
+
+
+.table-container {
+  max-height: 300px;   /* ✅ Vertical scroll */
+  overflow-y: auto;
+  overflow-x: auto;    /* ✅ Horizontal scroll */
+}
+
+table {
+  min-width: 1200px;   /* ✅ Forces horizontal scroll */
+}

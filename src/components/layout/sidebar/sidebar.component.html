@@ -1,0 +1,28 @@
+<ul class="menu">
+  <li *ngFor="let menu of menus">
+
+    <a href="javascript:void(0)"
+       (click)="menu.SubMenus?.length ? toggleMenu(menu) : navigate(menu.URL)"
+       class="menu-link"
+       routerLinkActive="active">
+
+      <i [class]="menu.IconClass"></i>
+      <span>{{ menu.MenuName }}</span>
+
+      <i *ngIf="menu.SubMenus?.length"
+         class="fas fa-chevron-down arrow"
+         [class.rotate]="menu.isOpen">
+      </i>
+    </a>
+
+    <ul class="submenu" *ngIf="menu.SubMenus?.length && menu.isOpen">
+      <li *ngFor="let sub of menu.SubMenus">
+        <a [routerLink]="sub.URL" routerLinkActive="active">
+          <i [class]="sub.IconClass"></i>
+          <span>{{ sub.SubMenuName }}</span>
+        </a>
+      </li>
+    </ul>
+
+  </li>
+</ul>

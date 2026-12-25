@@ -1,0 +1,130 @@
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="tittle-header">
+                Add Role
+            </h4>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="roleForm">
+                <div class="row">
+                    <div class="col-3">
+                        <label>Role Name:<span class="text-danger">*</span></label>
+                        <input class="form-control" placeholder="Enter Role Name" formControlName="RName" />
+                        @if(roleForm.controls['RName'].touched &&
+                        roleForm.controls['RName'].errors?.['required']){
+                        <div class="text-danger">
+                            <span>This field is required...!!</span>
+                        </div>
+                        }
+                    </div>
+                    <div class="col-3">
+                        <label>Full Name:<span class="text-danger">*</span></label>
+                        <input class="form-control" placeholder="Enter Full Name" formControlName="FullRName" />
+                        @if(roleForm.controls['FullRName'].touched &&
+                        roleForm.controls['FullRName'].errors?.['required']){
+                        <div class="text-danger">
+                            <span>This field is required...!!</span>
+                        </div>
+                        }
+                    </div>
+                    <div class="col-3">
+                        <label>Role Order:<span class="text-danger">*</span></label>
+                        <select class="form-select" formControlName="ROrder">
+                            <option value="0">-- Select Order --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        @if(roleForm.controls['ROrder'].touched &&
+                        roleForm.controls['ROrder'].value==0){
+                        <div class="text-danger">
+                            <span>This field is required...!!</span>
+                        </div>
+                        }
+                    </div>
+                    <div class="col-3">
+                        <label>Comment</label>
+                        <input class="form-control" placeholder="Enter Comment" formControlName="Comment" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-3">
+                        <label>Status:<span class="text-danger">*</span></label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="inlineRadio1" formControlName="RStatus"
+                                    value="Active">
+                                <label class="form-check-label" for="inlineRadio1">
+                                    Active
+                                </label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="inlineRadio2" formControlName="RStatus"
+                                    value="In-Active">
+
+                                <label class="form-check-label" for="inlineRadio2">
+                                    In-Active
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="text-end">
+                        <button class="btn btn-primary me-2" type="button" (click)="SaveFun()">Save</button>
+                        <button class="btn btn-secondary" type="button" (click)="ViewFun()">View</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div class="row mt-4">
+                <div class="table-container">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="bg-color">Slno</th>
+                                <th class="bg-color">Actions</th>
+                                <th class="bg-color">Role Name</th>
+                                <th class="bg-color">Role Order</th>
+                                <th class="bg-color">Added By</th>
+                                <th class="bg-color">Added On</th>
+                                <th class="bg-color">Update By</th>
+                                <th class="bg-color">Update On</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (item of rolesList(); track item.RID) {
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    <button class="btn btn-primary" (click)="editFun(item)">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                                <td>{{ item.RName }}</td>
+                                <td>{{ item.ROrder }}</td>
+                                <td>{{ item.AddedBy || '-' }}</td>
+                                <td>{{ item.AddedOn | date: 'dd-MM-yyyy hh:mm a' }}</td>
+                                <td>{{ item.UpdatedBy || '-' }}</td>
+                                <td>{{ (item.UpdatedOn | date: 'dd-MM-yyyy hh:mm a') || '-' }}</td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="8" class="text-center">No roles found</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
